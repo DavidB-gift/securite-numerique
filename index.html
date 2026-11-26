@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le numérique en toute sécurité — Dépliant mémo</title>
+<meta name="author" content="DB Formation — David Billaud">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --bleu: #14365c;
+    --bleu-clair: #e8eff7;
+    --vert: #0e7c7b;
+    --vert-clair: #e3f3f2;
+    --orange: #c8611a;
+    --orange-clair: #fdf0e3;
+    --rouge: #b3261e;
+    --texte: #1c2530;
+    --gris: #5b6875;
+    --z: 1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Arial, "Liberation Sans", Helvetica, "DejaVu Sans", sans-serif;
+    font-size: 8.3pt;
+    line-height: 1.27;
+    color: var(--texte);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- Feuilles ---------- */
+  .sheet {
+    width: 297mm;
+    height: 210mm;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  .panel {
+    width: 100mm;
+    height: 210mm;
+    padding: 7.5mm 7mm 6.5mm;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel.flap { width: 97mm; }
+
+  /* repères de pliage */
+  .fold { position: absolute; width: 0; border-left: 0.2mm dashed #b9c2cc; height: 3.5mm; }
+  .fold.t { top: 0; } .fold.b { bottom: 0; }
+
+  /* ---------- Typographie ---------- */
+  h2 {
+    font-size: 11.4pt;
+    line-height: 1.15;
+    margin: 0 0 2mm;
+    color: #fff;
+    background: var(--bleu);
+    padding: 1.7mm 2.6mm;
+    border-radius: 1.6mm;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+  }
+  h2 svg { width: 4.6mm; height: 4.6mm; flex: none; }
+  h2.vert { background: var(--vert); }
+  h2.orange { background: var(--orange); }
+  h2 + .lieux { margin-top: -0.8mm; }
+  h3 {
+    font-size: 8.9pt;
+    margin: 1.9mm 0 0.9mm;
+    color: var(--bleu);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 0.25mm solid #c9d5e2;
+    padding-bottom: 0.5mm;
+  }
+  p { margin: 0 0 1.2mm; }
+  .lieux { color: var(--gris); font-style: italic; margin-bottom: 1.2mm; }
+  ul { list-style: none; margin: 0 0 1.6mm; padding: 0; }
+  li { position: relative; padding-left: 3.6mm; margin-bottom: 0.95mm; }
+  li::before {
+    content: "";
+    position: absolute; left: 0.4mm; top: 1.15mm;
+    width: 1.5mm; height: 1.5mm; border-radius: 50%;
+    background: var(--vert);
+  }
+  li.no::before {
+    content: "\00D7";
+    background: none; color: var(--rouge);
+    font-weight: 800; font-size: 11pt; line-height: 1;
+    top: -0.55mm; left: -0.1mm; width: auto; height: auto;
+  }
+  b, strong { font-weight: 700; color: #0d2440; }
+  .k { white-space: nowrap; }
+  .spacer { flex: 1; }
+  .box {
+    border-radius: 1.6mm;
+    padding: 2mm 2.6mm 1.2mm;
+    margin: 0.6mm 0 1.8mm;
+    background: var(--orange-clair);
+    border-left: 1.1mm solid var(--orange);
+  }
+  .box.vert { background: var(--vert-clair); border-left-color: var(--vert); }
+  .box.bleu { background: var(--bleu-clair); border-left-color: var(--bleu); }
+  .box h4 { margin: 0 0 1mm; font-size: 8.9pt; color: var(--orange); }
+  .box.vert h4 { color: var(--vert); }
+  .box.bleu h4 { color: var(--bleu); }
+  .box ul { margin-bottom: 0.6mm; }
+  .box p:last-child { margin-bottom: 0.8mm; }
+
+  /* liste numérotée des réflexes */
+  ol.gold { list-style: none; margin: 0 0 1.5mm; padding: 0; counter-reset: g; }
+  ol.gold li {
+    counter-increment: g; padding-left: 7.4mm; margin-bottom: 2.5mm; min-height: 5.2mm;
+    font-size: 9pt; line-height: 1.3;
+  }
+  .flap .gold + .box { margin-top: 2mm; }
+  ol.gold li::before {
+    content: counter(g);
+    position: absolute; left: 0; top: 0.1mm;
+    width: 5mm; height: 5mm; border-radius: 50%;
+    background: var(--vert); color: #fff;
+    font-weight: 700; font-size: 8.6pt; line-height: 5mm; text-align: center;
+  }
+
+  /* contacts */
+  .contacts { margin: 0 0 1.4mm; }
+  .contact { display: flex; gap: 2.2mm; padding: 1.05mm 0; border-bottom: 0.2mm solid #d5dde6; }
+  .contact:last-child { border-bottom: 0; }
+  .contact .quoi { flex: 1; }
+  .contact .num {
+    flex: none; width: 37mm; text-align: right;
+    font-weight: 700; color: var(--bleu); font-size: 8.6pt;
+  }
+  .contact .num small { display: block; font-weight: 400; color: var(--gris); font-size: 7.1pt; }
+
+  ol.steps { margin: 0 0 0.6mm; padding-left: 4.2mm; }
+  ol.steps li { padding-left: 0.6mm; margin-bottom: 0.7mm; }
+  ol.steps li::before { content: none; }
+
+  .sign {
+    border-top: 0.3mm solid var(--bleu);
+    padding-top: 1.6mm;
+    font-size: 7.4pt; color: var(--gris); text-align: center;
+  }
+  .sign b { font-size: 8.6pt; color: var(--bleu); }
+
+  /* ---------- Couverture ---------- */
+  .cover {
+    background: var(--bleu);
+    color: #fff;
+    text-align: center;
+    padding: 12mm 9mm 10mm;
+    align-items: center;
+  }
+  .cover .sur {
+    font-size: 8.6pt; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #a9c6e6; border: 0.25mm solid #5d81aa; border-radius: 5mm; padding: 1.4mm 4mm;
+  }
+  .cover .shield { width: 46mm; height: 52mm; margin: 13mm 0 9mm; }
+  .cover h1 { font-size: 25pt; line-height: 1.08; margin: 0 0 5mm; font-weight: 800; }
+  .cover h1 span { color: #7fe0d2; }
+  .cover .sub { font-size: 10.6pt; line-height: 1.35; color: #dbe7f4; margin: 0 2mm 8mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.8mm; justify-content: center; }
+  .chips span {
+    background: rgba(255,255,255,0.12); border-radius: 4mm; padding: 1.3mm 3.4mm; font-size: 8.6pt;
+  }
+  .cover .who { font-size: 9pt; color: #dbe7f4; }
+  .cover .who b { color: #fff; font-size: 10.6pt; display: block; margin-bottom: 0.8mm; }
+
+  /* ---------- Écran ---------- */
+  .bar { display: none; }
+  @media screen {
+    body { background: #55606c; padding: 0 0 24px; }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center;
+      background: #1d2733; color: #e7edf3; padding: 10px 16px;
+      font-size: 14px; line-height: 1.35; position: sticky; top: 0; z-index: 5;
+    }
+    .bar button, .bar a.btn {
+      font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+      background: #2bb3a3; color: #06211f; border: 0; border-radius: 6px; padding: 8px 16px;
+    }
+    .bar a.btn { background: #f0b45a; }
+    .bar span { max-width: 760px; }
+    .label { color: #e7edf3; font-size: 13px; text-align: center; margin: 18px 0 8px; }
+    .sheet { margin: 0 auto; box-shadow: 0 4px 22px rgba(0,0,0,0.45); zoom: var(--z); }
+  }
+  @media print {
+    .bar, .label { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button type="button" onclick="window.print()">Imprimer</button>
+  <a class="btn" href="brochure-securite-numerique.pdf" download="brochure-securite-numerique.pdf">Télécharger le PDF</a>
+  <span>Impression : A4 <b style="color:#fff">paysage</b>, <b style="color:#fff">recto verso « retourner sur les bords courts »</b>, échelle 100 %, sans en-têtes ni pieds de page. Pliage en 3 : rabattre le volet de droite de l'intérieur en premier, puis le volet de gauche.</span>
+</div>
+
+<div class="label">Feuille 1 — extérieur (rabat · dos · couverture)</div>
+
+<!-- =================== FEUILLE 1 : EXTÉRIEUR =================== -->
+<section class="sheet" id="exterieur">
+  <i class="fold t" style="left:97mm"></i><i class="fold b" style="left:97mm"></i>
+  <i class="fold t" style="left:197mm"></i><i class="fold b" style="left:197mm"></i>
+
+  <!-- Rabat intérieur -->
+  <div class="panel flap">
+    <h2 class="vert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      Les 8 réflexes d'or
+    </h2>
+    <ol class="gold">
+      <li><b>Je prends mon temps.</b> L'urgence est l'arme préférée des escrocs : rien n'est jamais « à faire tout de suite ».</li>
+      <li><b>Je ne donne jamais mes codes.</b> Ni ma banque, ni la police, ni un technicien n'ont à me les demander.</li>
+      <li><b>Un mot de passe différent</b> pour chaque compte important.</li>
+      <li><b>Je fais les mises à jour</b> dès qu'elles sont proposées.</li>
+      <li><b>Je ne clique pas sur les liens reçus :</b> je vais moi-même sur le site ou dans l'application.</li>
+      <li><b>Je sauvegarde</b> ce qui compte : photos, documents, contacts.</li>
+      <li><b>Je verrouille</b> mes appareils dès que je m'éloigne.</li>
+      <li><b>Dans le doute, je m'abstiens</b> et je demande conseil à un proche ou à mon formateur.</li>
+    </ol>
+
+    <div class="box">
+      <h4>Ça sent l'arnaque si…</h4>
+      <ul>
+        <li class="no">on me <b>presse</b> : « dernier rappel », « compte bloqué sous 24 h », « colis en attente » ;</li>
+        <li class="no">on me promet un <b>gain</b>, un remboursement ou un cadeau que je n'attendais pas ;</li>
+        <li class="no">on me demande un <b>code</b>, un mot de passe, un numéro de carte, ou un paiement par virement ou coupons prépayés ;</li>
+        <li class="no">l'adresse de l'expéditeur ou du site est <b>bizarre</b> : lettres en trop, nom inhabituel ;</li>
+        <li class="no">le message est <b>menaçant</b>, mal écrit, ou me demande de garder le secret.</li>
+      </ul>
+      <p><b>Trop beau pour être vrai ? C'est faux.</b></p>
+    </div>
+
+    <div class="box vert">
+      <h4>Se tromper n'est pas une honte</h4>
+      <p>Les arnaques sont conçues par des professionnels et piègent tout le monde, y compris les habitués. L'important est d'<b>en parler vite</b> et de réagir (voir au dos).</p>
+    </div>
+  </div>
+
+  <!-- Dos -->
+  <div class="panel">
+    <h2 class="orange">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20z"/><path d="M12 10v5"/><path d="M12 17.6v.2"/></svg>
+      Un problème ? Qui contacter
+    </h2>
+    <div class="contacts">
+      <div class="contact"><div class="quoi"><b>Aide et diagnostic</b> en cas d'arnaque, de piratage, de virus</div><div class="num">17cyber.gouv.fr<small>24 h/24, gratuit</small></div></div>
+      <div class="contact"><div class="quoi"><b>Conseils et fiches pratiques</b> pour tous</div><div class="num">cybermalveillance.gouv.fr</div></div>
+      <div class="contact"><div class="quoi"><b>Carte bancaire</b> perdue, volée ou utilisée à mon insu : opposition dans l'<b>appli de ma banque</b> (le plus rapide), sinon par téléphone</div><div class="num">0 892 705 705<small>24 h/24, appel payant</small></div></div>
+      <div class="contact"><div class="quoi"><b>Info Escroqueries</b> (police et gendarmerie)</div><div class="num">0 805 805 817<small>gratuit, lundi au vendredi</small></div></div>
+      <div class="contact"><div class="quoi"><b>SMS ou appel indésirable</b> : je le signale sur le site. Le transfert du SMS au 33700 ne fonctionne que depuis la Métropole</div><div class="num">www.33700.fr</div></div>
+      <div class="contact"><div class="quoi"><b>E-mail frauduleux</b> : je le signale</div><div class="num">signal-spam.fr</div></div>
+      <div class="contact"><div class="quoi"><b>Contenu illégal</b> vu sur Internet</div><div class="num" style="width:auto;white-space:nowrap">internet-signalement.gouv.fr</div></div>
+      <div class="contact"><div class="quoi"><b>Harcèlement en ligne</b>, surtout pour les jeunes</div><div class="num">3018<small>gratuit</small></div></div>
+      <div class="contact"><div class="quoi"><b>Danger immédiat</b></div><div class="num">17 ou 112</div></div>
+    </div>
+
+    <div class="box">
+      <h4>J'ai cliqué, j'ai donné mes informations…</h4>
+      <ol class="steps">
+        <li><b>Banque d'abord</b> si un code ou un numéro de carte a été donné : opposition immédiate, depuis l'appli de la banque ou par téléphone.</li>
+        <li><b>Je change le mot de passe</b> du compte concerné, depuis un autre appareil si possible.</li>
+        <li><b>Je garde les preuves :</b> messages, captures d'écran, numéros, relevés.</li>
+        <li><b>Je dépose plainte</b> (commissariat, gendarmerie) et je préviens mes proches si mon compte a servi à les contacter.</li>
+      </ol>
+    </div>
+
+    <div class="box bleu">
+      <h4>Téléphone perdu ou volé</h4>
+      <p>Je fais <b>bloquer la ligne</b> par mon opérateur, je le <b>localise ou l'efface à distance</b> depuis un autre appareil, je change mes mots de passe importants, puis je dépose plainte avec le <b>numéro IMEI</b>.</p>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="sign">
+      <b>DB Formation — David Billaud</b><br>
+      Mémo remis en formation « Initiation à l'informatique » · Édition 2026<br>
+      À conserver près de l'ordinateur.
+    </div>
+  </div>
+
+  <!-- Couverture -->
+  <div class="panel cover">
+    <div class="sur">Initiation à l'informatique</div>
+    <svg class="shield" viewBox="0 0 92 104" fill="none">
+      <path d="M46 4L8 18v30c0 25 16 42 38 52 22-10 38-27 38-52V18z" fill="#1f4c7d" stroke="#7fe0d2" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="29" y="47" width="34" height="27" rx="4" fill="#7fe0d2"/>
+      <path d="M35 47V38a11 11 0 0 1 22 0v9" stroke="#7fe0d2" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="46" cy="58" r="4" fill="#14365c"/>
+      <path d="M46 60v7" stroke="#14365c" stroke-width="3.4" stroke-linecap="round"/>
+    </svg>
+    <h1>Le numérique<br><span>en toute sécurité</span></h1>
+    <p class="sub">Les bons réflexes pour se protéger&nbsp;: à la maison, en déplacement et sur Internet.</p>
+    <div class="chips"><span>Ordinateur</span><span>Smartphone</span><span>Lieux publics</span><span>Internet</span></div>
+    <div class="spacer"></div>
+    <div class="who"><b>DB Formation</b>David Billaud</div>
+  </div>
+</section>
+
+<div class="label">Feuille 2 — intérieur (verso de la feuille 1)</div>
+
+<!-- =================== FEUILLE 2 : INTÉRIEUR =================== -->
+<section class="sheet" id="interieur">
+  <i class="fold t" style="left:100mm"></i><i class="fold b" style="left:100mm"></i>
+  <i class="fold t" style="left:200mm"></i><i class="fold b" style="left:200mm"></i>
+
+  <!-- Volet 1 -->
+  <div class="panel">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H22M18 12v4M21.5 12v3"/></svg>
+      Mes mots de passe
+    </h2>
+    <ul>
+      <li><b>Long avant tout :</b> 12 caractères au minimum. Astuce : une phrase que vous seul connaissez, avec un chiffre et un signe.</li>
+      <li class="no">Jamais de prénom, de date de naissance, de « 123456 » ni de « azerty ».</li>
+      <li><b>Un mot de passe par compte important :</b> messagerie, banque, impôts, santé. La <b>messagerie</b> est la clé de tous les autres : elle sert à réinitialiser leurs mots de passe.</li>
+      <li>Activez la <b>double validation</b> (code par SMS ou par application) partout où elle est proposée.</li>
+      <li>Trop de mots de passe ? Un <b>gestionnaire de mots de passe</b>, ou un carnet papier rangé à la maison.</li>
+      <li class="no">Pas de papillon collé à l'écran, pas de liste dans le portefeuille ni dans les notes du téléphone.</li>
+      <li class="no">Un code reçu par SMS ne se dicte à <b>personne</b>, même à un « conseiller ».</li>
+    </ul>
+
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M8 20h8M12 16v4"/></svg>
+      Mon ordinateur
+    </h2>
+    <ul>
+      <li><b>Mises à jour</b> du système (Windows, macOS) et du navigateur : acceptez-les, puis redémarrez.</li>
+      <li><b>Antivirus actif.</b> Celui fourni avec Windows suffit pour débuter. Un seul antivirus à la fois.</li>
+      <li><b>Session protégée</b> par un mot de passe. Pour verrouiller en partant : touches <span class="k"><b>Windows + L</b></span>.</li>
+      <li><b>Logiciels :</b> uniquement depuis le site officiel de l'éditeur ou le magasin d'applications.</li>
+      <li class="no">Pas de logiciel « gratuit » piraté, pas de clé USB trouvée ou d'origine inconnue.</li>
+      <li class="no">Pièce jointe inattendue, même d'un proche : on ne l'ouvre pas, on lui téléphone pour vérifier.</li>
+      <li><b>Sauvegarde régulière</b> sur un disque externe (débranché ensuite) ou dans un espace en ligne.</li>
+      <li>Avant de vendre, donner ou jeter un appareil : faites <b>effacer vos données</b>.</li>
+    </ul>
+    <div class="box">
+      <h4>Écran bloqué : « Virus détecté, appelez ce numéro »</h4>
+      <p>C'est un <b>faux support technique</b>. N'appelez pas, ne payez rien. Fermez le navigateur ou éteignez l'ordinateur (appui long sur le bouton marche). Personne ne doit prendre la main à distance sur votre appareil sans que vous l'ayez demandé vous-même.</p>
+    </div>
+  </div>
+
+  <!-- Volet 2 -->
+  <div class="panel">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18h2"/></svg>
+      Mon smartphone
+    </h2>
+    <ul>
+      <li><b>Verrouillage de l'écran :</b> code à 6 chiffres, empreinte ou visage. Pas de 0000, de 1234 ni d'année de naissance.</li>
+      <li><b>Code PIN de la carte SIM</b> activé et personnalisé.</li>
+      <li><b>Applications :</b> uniquement depuis Google Play (Android) ou l'App Store (iPhone). Regardez les avis et le nombre de téléchargements.</li>
+      <li><b>Autorisations :</b> une lampe torche n'a pas besoin de vos contacts ni de votre position. Refusez ce qui est sans rapport.</li>
+      <li><b>Mises à jour</b> du téléphone et des applications.</li>
+      <li>Activez <b>« Localiser mon appareil »</b> et la <b>sauvegarde automatique</b> des photos et des contacts.</li>
+      <li>Notez le <b>numéro IMEI</b> (tapez <span class="k"><b>*#06#</b></span>) et gardez-le à la maison.</li>
+      <li class="no">SMS « livraison », « amende », « carte Vitale », « compte formation » avec un lien : on ne clique pas.</li>
+      <li class="no">Numéro inconnu qui raccroche après une sonnerie : on ne rappelle pas (numéro surtaxé).</li>
+    </ul>
+
+    <h2 class="vert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a14 14 0 0 1 19 0M5.8 13a9.3 9.3 0 0 1 12.4 0M9 16.4a4.6 4.6 0 0 1 6 0"/><path d="M12 19.6v.2"/></svg>
+      Dans les lieux publics
+    </h2>
+    <p class="lieux">Gare, café, médiathèque, transports, hôtel, salle d'attente…</p>
+    <ul>
+      <li><b>Wi-Fi public :</b> d'accord pour lire l'actualité. <b>Jamais</b> pour la banque, un achat ou la saisie d'un mot de passe. Préférez la connexion mobile (4G/5G) de votre téléphone.</li>
+      <li>Coupez le <b>Wi-Fi</b> et le <b>Bluetooth</b> quand vous ne vous en servez pas.</li>
+      <li><b>Regards indiscrets :</b> masquez l'écran et le clavier quand vous tapez un code. Pas de numéro de carte dicté à voix haute.</li>
+      <li class="no">Appareil laissé sans surveillance, même « deux minutes » ; téléphone posé sur la table en terrasse ou glissé dans la poche arrière.</li>
+      <li><b>Recharge :</b> votre propre chargeur sur une prise électrique, ou une batterie externe, plutôt qu'une prise USB publique.</li>
+      <li><b>QR code</b> sur un parcmètre, une borne, une affiche : vérifiez que ce n'est pas un autocollant ajouté, et lisez l'adresse du site avant de payer.</li>
+      <li><b>Distributeur, paiement :</b> cachez le clavier avec la main et refusez l'aide d'un inconnu.</li>
+    </ul>
+    <div class="box bleu">
+      <h4>Sur un ordinateur partagé</h4>
+      <p>Utilisez la <b>navigation privée</b>, n'enregistrez jamais un mot de passe, <b>déconnectez-vous</b> de chaque compte, supprimez vos fichiers téléchargés puis fermez le navigateur. Évitez-y la banque.</p>
+    </div>
+  </div>
+
+  <!-- Volet 3 (verso du rabat) -->
+  <div class="panel flap">
+    <h2 class="orange">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.3"/><path d="M2.7 12h18.6M12 2.7c3 3.2 3 15.4 0 18.6M12 2.7c-3 3.2-3 15.4 0 18.6"/></svg>
+      Sur Internet
+    </h2>
+    <p class="lieux">Les espaces publics numériques : messagerie, sites, réseaux sociaux, forums.</p>
+
+    <h3>E-mails, SMS, appels</h3>
+    <ul>
+      <li>Banque, impôts, Assurance maladie, livreur : aucun ne demande vos codes par message ou par téléphone.</li>
+      <li><b>Ne cliquez pas :</b> tapez vous-même l'adresse du site ou ouvrez l'application officielle.</li>
+      <li><b>Faux conseiller bancaire :</b> raccrochez et rappelez le numéro inscrit au dos de votre carte.</li>
+      <li><b>« Maman, j'ai changé de numéro » :</b> appelez l'ancien numéro. Une voix peut être imitée : convenez d'un mot secret en famille.</li>
+    </ul>
+
+    <h3>Naviguer et acheter</h3>
+    <ul>
+      <li>Lisez l'<b>adresse du site</b> lettre par lettre. Le cadenas (https) protège la connexion, il ne prouve pas que le site est honnête.</li>
+      <li><b>Site inconnu :</b> cherchez des avis, les mentions légales, une adresse, un téléphone. Prix cassés = méfiance.</li>
+      <li>Payez <b>par carte</b>, avec validation dans l'application de votre banque.</li>
+      <li class="no">Jamais de virement ni de coupons prépayés à un inconnu. Ne validez jamais une opération bancaire que vous n'avez pas lancée vous-même.</li>
+      <li><b>Petites annonces :</b> restez sur la messagerie du site. On ne saisit jamais ses codes pour <i>recevoir</i> de l'argent.</li>
+    </ul>
+
+    <h3>Réseaux sociaux, messageries, forums</h3>
+    <ul>
+      <li>Ce qui est publié peut être copié et rester. Le bon test : <b>l'afficherais-je sur la place du village ?</b></li>
+      <li>Réglez votre compte en <b>« privé »</b> et n'acceptez que les personnes que vous connaissez.</li>
+      <li class="no">Ne publiez pas : adresse, dates de vacances, papiers d'identité, billets, photos d'enfants reconnaissables.</li>
+      <li class="no">Inconnu charmant qui finit par demander de l'argent, placement « garanti » : arnaques.</li>
+      <li class="no">Ni photo intime ni copie de pièce d'identité à quelqu'un que vous n'avez jamais rencontré.</li>
+      <li><b>Savoir-vivre :</b> restez courtois, ignorez les provocations, bloquez et signalez. Injures et harcèlement sont punis par la loi.</li>
+      <li><b>Avant de partager</b> une information : vérifiez sa source et sa date.</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  // Affichage à l'écran uniquement : réduit les feuilles à la largeur de la fenêtre.
+  (function () {
+    function fit() {
+      var mm = 96 / 25.4, w = 297 * mm + 32;
+      var z = Math.min(1, document.documentElement.clientWidth / w);
+      document.documentElement.style.setProperty('--z', z.toFixed(3));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>
